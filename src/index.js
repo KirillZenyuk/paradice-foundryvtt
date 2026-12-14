@@ -2,6 +2,7 @@ import { registerSet } from './shared/register.js'
 import { alienSet } from './sets/alien.js'
 import { archfeySet } from './sets/archfey.js'
 import { dragonSet } from './sets/dragon.js'
+import { dynastySet, registerDynastyFont } from './sets/dynasty.js'
 import { gameMasterSet } from './sets/gameMaster.js'
 import { hornedHammerSet } from './sets/hornedHammer.js'
 import { starTreeSet } from './sets/starTree.js'
@@ -14,6 +15,7 @@ const sets = [
   alienSet,
   dragonSet,
   gameMasterSet,
+  dynastySet,
   hornedHammerSet,
   starTreeSet,
   tentacleSet,
@@ -21,8 +23,10 @@ const sets = [
   waterElementSet,
 ]
 
-Hooks.on('diceSoNiceReady', async (dice3d) => {
+Hooks.once('init', registerDynastyFont)
+
+Hooks.on('diceSoNiceReady', (dice3d) => {
   for (const set of sets) {
-    await registerSet(dice3d, set)
+    registerSet(dice3d, set)
   }
 })

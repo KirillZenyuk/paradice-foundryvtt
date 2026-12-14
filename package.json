@@ -1,14 +1,17 @@
 {
   "name": "paradice-foundryvtt",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node build.js",
+    "dev": "npm run dev:link && node build.js --watch",
+    "dev:link": "npm run build && node scripts/dev.js --link",
     "dev:sync": "node scripts/dev.js",
     "dev:build": "npm run build && npm run dev:sync",
+    "version": "node scripts/version.js",
     "release:zip": "node scripts/release.js",
-    "release:prepare": "npm run build && npm run release:zip"
+    "release:prepare": "node scripts/version.js --check && npm run build && npm run release:zip"
   },
   "devDependencies": {
     "archiver": "^7.0.1",

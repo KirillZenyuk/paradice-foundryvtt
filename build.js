@@ -1,6 +1,6 @@
 import esbuild from 'esbuild'
 
-await esbuild.build({
+const options = {
   entryPoints: ['src/index.js'],
   bundle: true,
   format: 'esm',
@@ -9,4 +9,11 @@ await esbuild.build({
   sourcemap: false,
   minify: false,
   logLevel: 'info',
-})
+}
+
+if (process.argv.includes('--watch')) {
+  const context = await esbuild.context(options)
+  await context.watch()
+} else {
+  await esbuild.build(options)
+}

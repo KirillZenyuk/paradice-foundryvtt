@@ -27,13 +27,13 @@ const GLYPH_ICON_TYPES = new Set(['d20', 'd12', 'd10', 'd8', 'd6', 'd2'])
 
 export function buildImageIconDice({ system, icon, perDie = {} }) {
   return ['d20', 'd2', 'df', 'd4', 'd6', 'd8', 'd10', 'd12', 'd100'].map((type) => {
-    const overrides = perDie[type] ?? {}
+    const { icon: dieIcon = icon, ...overrides } = perDie[type] ?? {}
     const useIcon = IMAGE_ICON_TYPES.has(type)
 
     return {
       type,
       shape: overrides.shape ?? DEFAULT_SHAPES[type],
-      labels: overrides.labels ?? (useIcon ? [...NUMERIC_LABELS[type], icon] : NUMERIC_LABELS[type]),
+      labels: overrides.labels ?? (useIcon ? [...NUMERIC_LABELS[type], dieIcon] : NUMERIC_LABELS[type]),
       ...overrides,
     }
   })
