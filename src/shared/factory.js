@@ -29,11 +29,12 @@ export function buildImageIconDice({ system, icon, perDie = {} }) {
   return ['d20', 'd2', 'df', 'd4', 'd6', 'd8', 'd10', 'd12', 'd100'].map((type) => {
     const { icon: dieIcon = icon, ...overrides } = perDie[type] ?? {}
     const useIcon = IMAGE_ICON_TYPES.has(type)
+    const lastLabel = dieIcon ?? (type === 'd10' ? '0' : type.slice(1))
 
     return {
       type,
       shape: overrides.shape ?? DEFAULT_SHAPES[type],
-      labels: overrides.labels ?? (useIcon ? [...NUMERIC_LABELS[type], dieIcon] : NUMERIC_LABELS[type]),
+      labels: overrides.labels ?? (useIcon ? [...NUMERIC_LABELS[type], lastLabel] : NUMERIC_LABELS[type]),
       ...overrides,
     }
   })

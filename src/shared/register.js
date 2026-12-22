@@ -18,6 +18,7 @@ export function registerSet(dice3d, config) {
         type: die.type,
         labels: die.labels,
         system: config.id,
+        ...(die.bumpMaps && { bumpMaps: die.bumpMaps }),
         ...(die.font && { font: die.font }),
         ...(die.fontScale && { fontScale: die.fontScale }),
       },
